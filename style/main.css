@@ -1,0 +1,22 @@
+/*
+**	main.css
+*/
+
+
+main {
+	margin:0em;
+	display:grid;
+	grid-template-columns: 1fr ;
+	gap: 2em;
+	h2 { grid-column-start: span 2; }
+
+}
+
+@media (min-width: 1800px) {
+	main {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+
+

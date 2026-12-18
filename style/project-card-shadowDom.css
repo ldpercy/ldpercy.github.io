@@ -1,0 +1,75 @@
+/*
+**	project-card-shadowDom.css
+*/
+
+
+
+header {
+
+	display:flex;
+	gap: 1em;
+	h3 {
+		flex:1;
+		margin:0em;
+		font-size:1.5rem;
+	}
+	.project-icon {
+
+		/* transition-behavior: allow-discrete; */
+		filter: drop-shadow(0px 0px 1px var(--bg-colour));
+		width:2.5em;
+
+		/* transition: all ease var(--transition-duration); */
+
+		&:hover {
+			/* transition: all ease var(--transition-duration); */
+			filter: drop-shadow(0px 0px var(--project-base-length) var(--accent-colour));
+		}
+	}
+}
+
+.project-body {
+	display:grid;
+	grid-template-columns: 1fr 1fr;
+	/*
+	// img {
+	// 	height: calc(20 * var(--project-base-length));
+	// 	text-align: end;
+	// } */
+}
+dl {
+	display:grid;
+	grid-template-columns: 1fr 2fr;
+	dt:before {
+		content: '⋄ ';
+	}
+}
+[name="project-image"] {
+	vertical-align: middle;		/* not working yet */
+}
+.project-image {
+	text-align:center;
+	vertical-align: middle;
+	img {
+		height: calc(20 * var(--project-base-length));
+
+		/* box-shadow: 0px 0px 0px #8880;	chrome seems to need this? */
+
+		transition: all ease var(--transition-duration);
+		box-shadow: 0px 0px 1px var(--link-colour);
+
+		&:hover {
+			box-shadow: 0px 0px 1em var(--accent-colour);
+		}
+	}
+}
+
+
+
+@media (max-width: 900px) {
+	dl {
+		grid-template-columns: 1fr;
+		dt:before { content:''; }
+		dt:after { content:':'; }
+	}
+}
