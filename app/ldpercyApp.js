@@ -8,7 +8,14 @@ import { controller} from './controller.js';
 // import { documentArea } from './document-area.js';
 // import { ui } from './main-ui.js';
 
-export const origin = new URL(window.location.href).origin;
+
+
+export const url 		= new URL(window.location.href);
+
+export const deployment	= (url.hostname === 'localhost') ? 'development' : 'production';
+
+//export const deployment	= 'production';
+
 
 class LdpercyApp extends HTMLApp {
 
@@ -21,7 +28,7 @@ class LdpercyApp extends HTMLApp {
 		`.replace(/\n\t/g,'\n'),
 		`color: light-dark(hsl(from ${this.projectColour} h s 30), hsl(from ${this.projectColour} h s 70));`,
 	];
-
+	deployment = 'production';
 
 
 
@@ -48,7 +55,7 @@ class LdpercyApp extends HTMLApp {
 	setup() {
 		this.loadSettings();
 		//ui.setup();
-	}
+	}/* setup */
 
 
 

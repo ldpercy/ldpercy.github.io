@@ -2,16 +2,19 @@
 **	ProjectCard
 */
 
-import { origin } from './ldpercyApp.js';
+import { url, deployment } from './ldpercyApp.js';
 
 export class ProjectCard extends HTMLElement {
 
 	/** @type {string} */
 	projectName = '';
+	/** @type {string} */
+	projectPath = '';
 
 	static observedAttributes = [
 		'project-name',
-		'project-path'
+		'project-path',
+		'production-path'
 	];
 
 
@@ -114,17 +117,30 @@ export class ProjectCard extends HTMLElement {
 		this.projectName = this.attributes['project-name'].value;
 		//console.log(`Project card added: ${this.attributes['project-name'].value}, ${this.attributes['project-path'].value}`);
 
-		const projectDataPath = `/${this.attributes['project-path'].value}project.js`;
-		//console.log('projectDataPath',projectDataPath);
+		let projectDataPath;
+
+		if (deployment === 'production' && this.attributes['production-path']) {
+			projectDataPath = `${this.attributes['production-path'].value}project.js`;
+			// Note: this mightn't pass same-origin tests
+			// Might need to use fetch or some other CORS amenable technique
+		}
+		else
+		{
+			projectDataPath = `/${this.attributes['project-path'].value}project.js`;
+		}
+
+		//const projectDataPath = `/${this.attributes['project-path'].value}project.js`;
+		console.log('projectDataPath',projectDataPath);
 
 		//project title & path
 		this.shadowRoot.querySelector('slot[name=project-name]').innerHTML	= this.attributes['project-name'].value;
 		this.shadowRoot.querySelector('.project-title-anchor').setAttribute('href', `/${this.attributes['project-path'].value}` );
 
-		/** @type ProjectData*/
+
 		try {
+			/** @type ProjectData*/
 			const projectData = (await import(projectDataPath)).default;
-			console.debug(`${this.projectName} data:`, projectData);
+			//console.debug(`${this.projectName} data:`, projectData);
 			this.populateCard(projectData);
 		}
 		catch (error){
@@ -170,7 +186,7 @@ export class ProjectCard extends HTMLElement {
 
 		const siteLink = /** @type {HTMLAnchorElement} */ (this.shadowRoot.querySelector('a#project-site-link'));
 
-		let siteUrl = `${origin}/${this.attributes['project-path'].value}`;
+		let siteUrl = `${url.origin}/${this.attributes['project-path'].value}`;
 
 		siteLink.href = siteUrl;
 
