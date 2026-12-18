@@ -52,8 +52,15 @@ class LdpercyApp extends HTMLApp {
 
 
 
-	setup() {
+	async setup() {
 		this.loadSettings();
+
+		const today = new Date();
+		if (today.getMonth() === 11) {
+			let christmasStyle = (await import('../style/christmas.css', { with: { type: "css" }})).default;
+			document.adoptedStyleSheets.push(christmasStyle);
+		}
+
 		//ui.setup();
 	}/* setup */
 
