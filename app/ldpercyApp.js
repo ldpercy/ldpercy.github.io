@@ -20,7 +20,7 @@ export const deployment	= (url.hostname === 'localhost') ? 'development' : 'prod
 class LdpercyApp extends HTMLApp {
 
 	appName			= 'ldpercy';
-	appVersion		= 'v0.4.0';
+	appVersion		= 'v0.5.0';
 	projectColour	= 'limegreen';
 	appInfo = [`%c
 		ldpercy.github.io ${this.appVersion} by ldpercy
